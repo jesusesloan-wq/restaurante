@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moysfood · Pedidos listos</title>
+<meta name="theme-color" content="#0F0C24">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; height: 100%; background: #0F0C24; font-family: Arial, sans-serif; }
+  #app { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; border: 0; display: block; background: #0F0C24; visibility: hidden; }
+  #app.listo { visibility: visible; }
+  #carga { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #0F0C24; color: #A9A2D6; }
+  #carga img { width: 104px; height: 104px; border-radius: 0; image-rendering: pixelated; }
+  #carga p { margin: 0; font-size: 14px; letter-spacing: 2px; }
+  .barra { width: 160px; height: 8px; border-radius: 0; border: 2px solid #6C4BFF; background: #1C1840; overflow: hidden; }
+  .barra i { display: block; width: 40%; height: 100%; background: linear-gradient(90deg, #FFD23F, #FF3B6B); animation: ir 1.2s infinite ease-in-out; }
+  @keyframes ir { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
+  #carga p, #bienvenida h2, #sinRed h2 { font-family: 'Press Start 2P', monospace; font-weight: 400; letter-spacing: 1px; }
+  #carga p { font-size: 11px; color: #FFD23F; animation: parpadeo 1s steps(1) infinite; }
+  #bienvenida h2 { font-size: 18px; color: #fff; text-shadow: 2px 2px 0 #FF3B6B; }
+  #bienvenida button, #sinRed button, #perfil { border-radius: 4px !important; }
+  @keyframes parpadeo { 50% { opacity: 0; } }
+  #pc { position: fixed; top: 10px; right: 10px; z-index: 5; padding: 8px 12px; border: 2px solid #6C4BFF; border-radius: 4px; background: #0F0C24; color: #FFD23F; font: 700 13px Arial, sans-serif; cursor: pointer; opacity: .75; }
+</style>
+</head>
+<body>
+<iframe id="app" title="Pedidos listos" allow="autoplay; fullscreen"></iframe>
+<button id="pc" title="Pantalla completa">⛶ Pantalla completa</button>
+<div id="carga"><img src="icon-192.png" alt=""><p>CARGANDO PANTALLA...</p><div class="barra"><i></i></div></div>
+<script>
+  var APP_URL = 'https://script.google.com/macros/s/AKfycbzwK5CfwaH_gCNqibKY-T6Zi9f0snOBLsbB8OA8I1B3i8G8KoALn_-enSxgwH8fuI9N/exec';
+  var t = '';
+  try { t = (new URLSearchParams(location.search).get('t') || '').replace(/[^\w]/g, ''); } catch (e) {}
+  var pc = document.getElementById('pc');
+  pc.onclick = function () { var d = document.documentElement; (d.requestFullscreen || d.webkitRequestFullscreen || function () {}).call(d); };
+  document.addEventListener('fullscreenchange', function () { pc.style.display = document.fullscreenElement ? 'none' : ''; });
+  setInterval(function () { location.reload(); }, 6 * 3600e3);
+  var f = document.getElementById('app');
+  function mostrar() { f.classList.add('listo'); document.getElementById('carga').style.display = 'none'; }
+  window.addEventListener('message', function (ev) { if (ev.data === 'resto-listo') mostrar(); });
+  f.onload = function () { setTimeout(mostrar, 20000); };
+  f.src = APP_URL + '?modo=tv&t=' + t;
+</script>
+</body>
+</html>
