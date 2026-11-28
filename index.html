@@ -90,7 +90,9 @@
     abierta = true;
     document.getElementById('carga').style.display = 'flex';
     var f = document.getElementById('app');
-    f.onload = function () { f.classList.add('listo'); document.getElementById('carga').style.display = 'none'; };
+    var mostrar = function () { f.classList.add('listo'); document.getElementById('carga').style.display = 'none'; };
+    window.addEventListener('message', function (ev) { if (ev.data === 'resto-listo') mostrar(); });
+    f.onload = function () { setTimeout(mostrar, 20000); };
     f.src = DESTINO;
   }
   if (!navigator.onLine) {
