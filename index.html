@@ -14,13 +14,15 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
   html, body { margin: 0; height: 100%; background: #2a1d15; color: #fbefe2; font-family: Arial, sans-serif; }
-  #carga { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #2a1d15; }
+  #app { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; border: 0; display: block; background: #fbf4ea; visibility: hidden; }
+  #app.listo { visibility: visible; }
+  #carga { z-index: 2; position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #2a1d15; }
   #carga img { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 0 40px rgba(242,182,50,.25); }
   #carga p { margin: 0; font-size: 14px; letter-spacing: 2px; color: #d9bfa3; }
   .barra { width: 160px; height: 4px; border-radius: 2px; background: #3d2b20; overflow: hidden; }
   .barra i { display: block; width: 40%; height: 100%; background: linear-gradient(90deg, #f2b632, #d9412b); animation: ir 1.2s infinite ease-in-out; }
   @keyframes ir { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
-  #sinRed, #bienvenida { display: none; position: fixed; inset: 0; align-items: center; justify-content: center; text-align: center; padding: 24px; background: #2a1d15; }
+  #sinRed, #bienvenida { z-index: 3; display: none; position: fixed; inset: 0; align-items: center; justify-content: center; text-align: center; padding: 24px; background: #2a1d15; }
   #bienvenida img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 0 40px rgba(242,182,50,.25); }
   #bienvenida h2 { margin: 16px 0 6px; }
   #bienvenida p { color: #d9bfa3; font-size: 14px; max-width: 320px; margin: 8px auto; }
@@ -34,6 +36,7 @@
 </style>
 </head>
 <body>
+<iframe id="app" title="Mi Restaurante" allow="clipboard-write; fullscreen"></iframe>
 <div id="carga">
   <img src="icon-192.png" alt="">
   <p>MI RESTAURANTE</p>
@@ -46,7 +49,7 @@
     <span id="perfil" style="display:none"></span>
     <p id="txtAcceso"></p>
     <button id="btnInstalar" onclick="instalar()">📲 Instalar la app</button>
-    <button class="sec" onclick="abrir()">Abrir ahora</button>
+    <button class="sec" onclick="abrir(true)">Abrir ahora</button>
     <p class="tip">Si no aparece "Instalar", usa el menú del navegador (⋮ o compartir) → "Agregar a pantalla principal".</p>
   </div>
 </div>
@@ -71,14 +74,30 @@
     else { acceso = localStorage.getItem('resto_acceso') || ''; nombre = localStorage.getItem('resto_perfil') || ''; }
   } catch (e) {}
   var DESTINO = APP_URL + (acceso ? '?acceso=' + acceso : '');
-  var instalada = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  var instalada = (window.matchMedia && (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches)) || navigator.standalone === true;
 
-  function abrir() { location.replace(DESTINO); }
+  // La app de Google se abre DENTRO de esta página (marco a pantalla completa):
+  // así no sale la barra del navegador ni el aviso de "Google Apps Script".
+  var abierta = false;
+  function pantallaCompleta() {
+    var d = document.documentElement, f = d.requestFullscreen || d.webkitRequestFullscreen;
+    if (f && !document.fullscreenElement) { try { var r = f.call(d, { navigationUI: 'hide' }); if (r && r.catch) r.catch(function () {}); } catch (e) {} }
+  }
+  function abrir(conToque) {
+    if (conToque && !instalada) pantallaCompleta();
+    document.getElementById('bienvenida').style.display = 'none';
+    if (abierta) return;
+    abierta = true;
+    document.getElementById('carga').style.display = 'flex';
+    var f = document.getElementById('app');
+    f.onload = function () { f.classList.add('listo'); document.getElementById('carga').style.display = 'none'; };
+    f.src = DESTINO;
+  }
   if (!navigator.onLine) {
     document.getElementById('carga').style.display = 'none';
     document.getElementById('sinRed').style.display = 'flex';
   } else if (instalada) {
-    setTimeout(abrir, 350);
+    abrir(false);
   } else {
     document.getElementById('carga').style.display = 'none';
     document.getElementById('bienvenida').style.display = 'flex';
@@ -96,7 +115,7 @@
     aviso.userChoice.then(function () { aviso = null; document.getElementById('btnInstalar').style.display = 'none'; });
   }
   window.addEventListener('offline', function () { document.getElementById('sinRed').style.display = 'flex'; });
-  window.addEventListener('online', function () { location.reload(); });
+  window.addEventListener('online', function () { if (!abierta) location.reload(); else document.getElementById('sinRed').style.display = 'none'; });
   if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(function () {}); }
 </script>
 </body>
