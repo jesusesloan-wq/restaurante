@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Moysfood</title>
-<meta name="theme-color" content="#2a1d15">
+<meta name="theme-color" content="#0F0C24">
 <meta name="description" content="Pedidos, cocina, caja, inventario y control del dueño">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -12,34 +12,40 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Moysfood">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
-  html, body { margin: 0; height: 100%; background: #2a1d15; color: #fbefe2; font-family: Arial, sans-serif; }
-  #app { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; border: 0; display: block; background: #fbf4ea; visibility: hidden; }
+  html, body { margin: 0; height: 100%; background: #0F0C24; color: #F2EEFF; font-family: Arial, sans-serif; }
+  #app { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; border: 0; display: block; background: #0F0C24; visibility: hidden; }
   #app.listo { visibility: visible; }
-  #carga { z-index: 2; position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #2a1d15; }
-  #carga img { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 0 40px rgba(242,182,50,.25); }
-  #carga p { margin: 0; font-size: 14px; letter-spacing: 2px; color: #d9bfa3; }
-  .barra { width: 160px; height: 4px; border-radius: 2px; background: #3d2b20; overflow: hidden; }
-  .barra i { display: block; width: 40%; height: 100%; background: linear-gradient(90deg, #f2b632, #d9412b); animation: ir 1.2s infinite ease-in-out; }
+  #carga { z-index: 2; position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #0F0C24; }
+  #carga img { width: 112px; height: 112px; border-radius: 0; image-rendering: pixelated; box-shadow: 0 0 40px rgba(108,75,255,.5); }
+  #carga p { margin: 0; font-size: 14px; letter-spacing: 2px; color: #A9A2D6; }
+  .barra { width: 160px; height: 8px; border-radius: 0; border: 2px solid #6C4BFF; background: #1C1840; overflow: hidden; }
+  .barra i { display: block; width: 40%; height: 100%; background: linear-gradient(90deg, #FFD23F, #FF3B6B); animation: ir 1.2s infinite ease-in-out; }
   @keyframes ir { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
-  #sinRed, #bienvenida { z-index: 3; display: none; position: fixed; inset: 0; align-items: center; justify-content: center; text-align: center; padding: 24px; background: #2a1d15; }
-  #bienvenida img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 0 40px rgba(242,182,50,.25); }
+  #sinRed, #bienvenida { z-index: 3; display: none; position: fixed; inset: 0; align-items: center; justify-content: center; text-align: center; padding: 24px; background: #0F0C24; }
+  #bienvenida img { width: 96px; height: 96px; border-radius: 0; image-rendering: pixelated; box-shadow: 0 0 40px rgba(108,75,255,.5); }
   #bienvenida h2 { margin: 16px 0 6px; }
-  #bienvenida p { color: #d9bfa3; font-size: 14px; max-width: 320px; margin: 8px auto; }
-  #perfil { display: inline-block; margin-top: 4px; padding: 4px 12px; border-radius: 99px; background: #f2b632; color: #2a1d15; font-weight: 700; font-size: 13px; }
-  #bienvenida button { display: block; width: 260px; margin: 12px auto 0; padding: 13px; border: 0; border-radius: 10px; background: #f2b632; color: #2a1d15; font-weight: 700; font-size: 16px; }
-  #bienvenida button.sec { background: transparent; color: #f6cf73; border: 1px solid #5a4232; }
+  #bienvenida p { color: #A9A2D6; font-size: 14px; max-width: 320px; margin: 8px auto; }
+  #perfil { display: inline-block; margin-top: 4px; padding: 4px 12px; border-radius: 99px; background: #FFD23F; color: #0F0C24; font-weight: 700; font-size: 13px; }
+  #bienvenida button { display: block; width: 260px; margin: 12px auto 0; padding: 13px; border: 0; border-radius: 10px; background: #FFD23F; color: #0F0C24; font-weight: 700; font-size: 16px; }
+  #bienvenida button.sec { background: transparent; color: #FFD23F; border: 1px solid #352F66; }
   #bienvenida .tip { font-size: 12px; margin-top: 16px; }
   #btnInstalar { display: none !important; }
   #btnInstalar[style*="block"] { display: block !important; }
-  #sinRed button { margin-top: 14px; padding: 10px 18px; border: 0; border-radius: 8px; background: #f2b632; color: #2a1d15; font-weight: 700; font-size: 15px; }
+  #sinRed button { margin-top: 14px; padding: 10px 18px; border: 0; border-radius: 8px; background: #FFD23F; color: #0F0C24; font-weight: 700; font-size: 15px; }
+  #carga p, #bienvenida h2, #sinRed h2 { font-family: 'Press Start 2P', monospace; font-weight: 400; letter-spacing: 1px; }
+  #carga p { font-size: 11px; color: #FFD23F; animation: parpadeo 1s steps(1) infinite; }
+  #bienvenida h2 { font-size: 18px; color: #fff; text-shadow: 2px 2px 0 #FF3B6B; }
+  #bienvenida button, #sinRed button, #perfil { border-radius: 4px !important; }
+  @keyframes parpadeo { 50% { opacity: 0; } }
 </style>
 </head>
 <body>
 <iframe id="app" title="Moysfood" allow="clipboard-write; fullscreen"></iframe>
 <div id="carga">
   <img src="icon-192.png" alt="">
-  <p>MOYSFOOD</p>
+  <p>PRESS START</p>
   <div class="barra"><i></i></div>
 </div>
 <div id="bienvenida">
