@@ -1,6 +1,6 @@
 {
-  "name": "Mi Restaurante",
-  "short_name": "Restaurante",
+  "name": "Moysfood",
+  "short_name": "Moysfood",
   "description": "Pedidos, cocina, caja, inventario y control del dueño",
   "lang": "es-MX",
   "start_url": "./",

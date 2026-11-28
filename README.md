@@ -1,4 +1,4 @@
-# Mi Restaurante
+# Moysfood
 
 Envoltura instalable (PWA) de la app del restaurante hecha en Google Apps Script.
 El contenido se carga en vivo desde Google, así que se actualiza sola.
