@@ -31,12 +31,13 @@
 <script>
   var APP_URL = 'https://script.google.com/macros/s/AKfycbzwK5CfwaH_gCNqibKY-T6Zi9f0snOBLsbB8OA8I1B3i8G8KoALn_-enSxgwH8fuI9N/exec';
   var mesa = 0;
-  try { mesa = Math.max(0, parseInt(new URLSearchParams(location.search).get('mesa'), 10) || 0); } catch (e) {}
+  var doc = '';
+  try { var q = new URLSearchParams(location.search); mesa = Math.max(0, parseInt(q.get('mesa'), 10) || 0); doc = /^(privacidad|terminos)$/.test(q.get('doc') || '') ? q.get('doc') : ''; } catch (e) {}
   var f = document.getElementById('app');
   function mostrar() { f.classList.add('listo'); document.getElementById('carga').style.display = 'none'; }
   window.addEventListener('message', function (ev) { if (ev.data === 'resto-listo') mostrar(); });
   f.onload = function () { setTimeout(mostrar, 20000); };
-  f.src = APP_URL + '?modo=menu&mesa=' + mesa;
+  f.src = APP_URL + '?modo=menu&mesa=' + mesa + (doc ? '&doc=' + doc : '');
 </script>
 </body>
 </html>
